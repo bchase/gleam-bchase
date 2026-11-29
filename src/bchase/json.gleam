@@ -2,6 +2,7 @@ import gleam/dict.{type Dict}
 import gleam/dynamic/decode.{type Decoder}
 import gleam/json.{type Json}
 import gleam/option.{type Option}
+import gleam/string
 import gleam/time/timestamp.{type Timestamp}
 
 pub type Transcoder(t) {
@@ -132,4 +133,27 @@ pub fn decoder_timestamp() -> Decoder(Timestamp) {
   use ns <- decode.field("ns", decode.int)
 
   decode.success(timestamp.from_unix_seconds_and_nanoseconds(s, ns))
+}
+
+//
+
+pub fn is(
+  value: String,
+) -> Decoder(Nil) {
+  decode.string
+  |> decoder_guard(value)
+  |> decode.map(fn(_) { Nil })
+}
+
+pub fn decoder_guard(
+  decoder: Decoder(t),
+  check: t,
+) -> Decoder(t) {
+  decoder
+  |> decode.then(fn(value) {
+    case value == check {
+      True -> decode.success(value)
+      False -> decode.failure(check, "failed to match for value: " <> string.inspect(value))
+    }
+  })
 }
