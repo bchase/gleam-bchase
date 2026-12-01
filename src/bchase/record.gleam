@@ -1,3 +1,4 @@
+import gleam/option.{type Option, Some, None}
 import bchase/json.{decoder_timestamp, encode_timestamp} as _
 import bchase/id.{type Id, decoder_id_phantom as decoder_id, encode_id_phantom as encode_id}
 import bchase/json.{is} as _
@@ -26,6 +27,15 @@ pub fn is_archived(
   case record.archived {
     Archived(is_archived:) -> is_archived
     ArchivedAt(..) -> True
+  }
+}
+
+pub fn to_archived(
+  archived_at archived_at: Option(Timestamp),
+) -> Archived {
+  case archived_at {
+    Some(t) -> ArchivedAt(t)
+    None -> Archived(False)
   }
 }
 
