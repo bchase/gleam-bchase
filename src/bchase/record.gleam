@@ -31,6 +31,12 @@ pub fn is_archived(
 }
 
 pub fn to_archived(
+  archived is_archived: Bool,
+) -> Archived {
+  Archived(is_archived:)
+}
+
+pub fn to_archived_at(
   archived_at archived_at: Option(Timestamp),
 ) -> Archived {
   case archived_at {
